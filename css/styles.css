@@ -508,16 +508,6 @@ body.lang-ur .btn-outline-success.principal-read-more {
     background: linear-gradient(135deg, var(--urdu-accent-green), var(--gold)) !important;
     border: none !important;
 }
-/* Floating donate – Urdu gradient */
-body.lang-ar .floating-btn-donate,
-body.lang-ur .floating-btn-donate {
-    background: linear-gradient(135deg, var(--urdu-accent-green), var(--gold)) !important;
-}
-body.lang-ar .floating-btn-donate:hover,
-body.lang-ur .floating-btn-donate:hover {
-    box-shadow: 0 6px 25px rgba(25, 135, 84, 0.4), 0 0 20px rgba(212, 175, 55, 0.25) !important;
-}
-
 /* ========== TESTIMONIALS – Urdu Premium ========== */
 body.lang-ar .testimonials-section,
 body.lang-ur .testimonials-section {
@@ -1345,37 +1335,30 @@ body.lang-ur #hero .hero-address {
     justify-content: center;
 }
 
-.floating-btn-donate {
+/* Donate Now – side tab (large screens only; see index d-lg-flex) */
+#donate-btn {
     top: 78%;
     left: 0;
-    padding: 0.75rem 1.25rem;
-    border-radius: 0 30px 30px 0;
-    background: linear-gradient(135deg, var(--secondary) 0%, var(--primary) 100%);
-    color: var(--white) !important;
-    font-weight: 600;
-    font-size: 0.9375rem;
-    box-shadow: 0 4px 20px rgba(15, 81, 50, 0.35);
-    border: none;
-    transition: all 0.3s ease;
+    transform: translateY(-50%);
+    border-radius: 0 var(--radius-md, 0.5rem) var(--radius-md, 0.5rem) 0;
+    background-color: var(--gold);
+    color: var(--green);
+    padding: 1rem 1.25rem;
+    white-space: nowrap;
+    font-weight: 700;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    z-index: 1050;
+}
+#donate-btn:hover {
+    background-color: #e5c15e;
+    color: var(--green);
+    transform: translateY(-50%) scale(1.05);
 }
 
-.floating-btn-donate:hover {
-    transform: translateX(4px);
-    box-shadow: var(--shadow-lg), 0 0 0 1px rgba(0, 100, 0, 0.2);
-    color: var(--white) !important;
-}
-
-[dir="rtl"] .floating-btn-donate {
+[dir="rtl"] #donate-btn {
     left: auto;
     right: 0;
-    border-radius: var(--radius-lg) 0 0 var(--radius-lg);
-}
-[dir="rtl"] .floating-btn-donate:hover {
-    transform: translateX(-4px);
-}
-[dir="rtl"] .floating-btn-donate .me-2 {
-    margin-inline-end: 0;
-    margin-inline-start: 0.5rem;
+    border-radius: var(--radius-md, 0.5rem) 0 0 var(--radius-md, 0.5rem);
 }
 
 .floating-btn-whatsapp {
@@ -2321,6 +2304,119 @@ body.lang-ur .charity-glass-title {
 .charity-donate-btn span {
     position: relative;
     z-index: 1;
+}
+
+/* ========== CHARITY – Urdu & Arabic (match English contrast on dark green) ========== */
+/* Global lang rules set .page-section p to #444 and headings to #1a1a1a — unreadable here */
+body.lang-ar .charity-page,
+body.lang-ur .charity-page {
+    color: #f1f5f3;
+    overflow-x: hidden;
+}
+body.lang-ar .charity-page.page-section p,
+body.lang-ur .charity-page.page-section p {
+    color: rgba(255, 255, 255, 0.88) !important;
+    line-height: 1.85;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+}
+body.lang-ar .charity-page.page-section .lead,
+body.lang-ur .charity-page.page-section .lead {
+    color: rgba(212, 175, 55, 0.9) !important;
+}
+body.lang-ar .charity-page .charity-section-lead,
+body.lang-ur .charity-page .charity-section-lead {
+    color: rgba(212, 175, 55, 0.88) !important;
+}
+/* Headings: same matte-gold system as English charity (not global Urdu black / green) */
+body.lang-ar .charity-page h1,
+body.lang-ar .charity-page h2,
+body.lang-ar .charity-page h3,
+body.lang-ar .charity-page h4,
+body.lang-ar .charity-page h5,
+body.lang-ur .charity-page h1,
+body.lang-ur .charity-page h2,
+body.lang-ur .charity-page h3,
+body.lang-ur .charity-page h4,
+body.lang-ur .charity-page h5 {
+    color: var(--charity-matte-gold) !important;
+}
+body.lang-ar .charity-page .section-title,
+body.lang-ar .charity-page .charity-section-title,
+body.lang-ur .charity-page .section-title,
+body.lang-ur .charity-page .charity-section-title {
+    color: var(--charity-matte-gold) !important;
+}
+body.lang-ar .charity-page .text-muted,
+body.lang-ur .charity-page .text-muted {
+    color: rgba(212, 175, 55, 0.72) !important;
+}
+body.lang-ar .charity-page .charity-hadith-text,
+body.lang-ur .charity-page .charity-hadith-text {
+    color: rgba(212, 175, 55, 0.95) !important;
+}
+body.lang-ar .charity-page .charity-hadith-support,
+body.lang-ur .charity-page .charity-hadith-support {
+    color: rgba(212, 175, 55, 0.9) !important;
+}
+body.lang-ar .charity-page .charity-hadith-source,
+body.lang-ur .charity-page .charity-hadith-source {
+    color: rgba(212, 175, 55, 0.75) !important;
+}
+body.lang-ar .charity-page .charity-glass-intro,
+body.lang-ur .charity-page .charity-glass-intro {
+    color: rgba(212, 175, 55, 0.9) !important;
+}
+body.lang-ar .charity-page .charity-sub-desc,
+body.lang-ur .charity-page .charity-sub-desc {
+    color: rgba(212, 175, 55, 0.88) !important;
+}
+body.lang-ar .charity-page .charity-method-block,
+body.lang-ur .charity-page .charity-method-block {
+    color: rgba(212, 175, 55, 0.92) !important;
+}
+body.lang-ar .charity-page .charity-method-block p,
+body.lang-ur .charity-page .charity-method-block p {
+    color: rgba(212, 175, 55, 0.92) !important;
+}
+body.lang-ar .charity-page .charity-method-block strong,
+body.lang-ur .charity-page .charity-method-block strong {
+    color: rgba(241, 245, 243, 0.98);
+}
+/* Glass surfaces — stronger plate behind text (readability) */
+body.lang-ar .charity-page .charity-hadith-card,
+body.lang-ur .charity-page .charity-hadith-card {
+    background: rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+body.lang-ar .charity-page .charity-glass-card,
+body.lang-ur .charity-page .charity-glass-card {
+    background: rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+body.lang-ar .charity-page .charity-sub-card,
+body.lang-ur .charity-page .charity-sub-card {
+    background: rgba(0, 0, 0, 0.28);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+body.lang-ar .charity-page .charity-methods-inner,
+body.lang-ur .charity-page .charity-methods-inner {
+    background: rgba(0, 0, 0, 0.32);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+@media (max-width: 768px) {
+    body.lang-ar .charity-page,
+    body.lang-ur .charity-page {
+        color: #ffffff;
+    }
+    body.lang-ar .charity-page.page-section p,
+    body.lang-ur .charity-page.page-section p {
+        color: rgba(255, 255, 255, 0.92) !important;
+    }
 }
 
 /* ========== CARDS – Premium style ========== */
