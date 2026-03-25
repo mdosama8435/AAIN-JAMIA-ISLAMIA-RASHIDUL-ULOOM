@@ -1,6 +1,11 @@
 const contentContainer = document.getElementById('content-container');
 let currentLang = 'en'; // Default language
 
+/** Urdu & Arabic use RTL layout only. All features (nav, scroll, glow, menus) use the same classes/JS for every language. */
+function isRTLLanguage(lang = currentLang) {
+    return lang === 'ur' || lang === 'ar';
+}
+
 // --- Translation Data (English, Urdu, Gujarati, Arabic, Hindi) ---
 const translations = {
     'en': {
@@ -28,18 +33,12 @@ const translations = {
 
 'welcome_title': 'Hifazat-e-Quran. Khidmat-e-Sunnah. Qiyadat-e-Ummah.',
 
-'welcome_lead': `
-AAIN Jamia Islamia Rashidul Uloom is a place where:
-
-• Faith is strengthened through Quran, Sunnah, and constant remembrance of Allah.
-• Character is refined with discipline, humility, and respect for teachers and classmates.
-• Responsibility is cultivated by training students to serve their families, communities, and the Ummah.
-
-From memorization circles and Hadith lessons to congregational worship and community service, every moment is designed to connect knowledge with action.
-
-We do not simply educate minds — we nurture hearts and prepare trustworthy guardians of deen and future leaders of the Ummah.
-`,
-    
+'intro_p1': 'AAIN Jamia Islamia Rashidul Uloom is a place where <strong>faith meets discipline</strong> and <strong>knowledge meets action</strong>.',
+'intro_point_1': 'Strengthened through Quran, Sunnah, and remembrance of Allah',
+'intro_point_2': 'Character built with humility, discipline, and respect',
+'intro_point_3': 'Training students to serve Ummah and society',
+'intro_point_4': 'Combining memorization with deep understanding',
+'intro_highlight': 'We nurture hearts, build character, and prepare future leaders of the Ummah.',
 
 'quran_title': 'Guardianship of Quran & Sunnah',
 
@@ -197,6 +196,7 @@ Through structured Hifz programs, advanced Hadith studies, and continuous guidan
         'cert_3_title': 'National Educational Trust Membership',
         'cert_3_desc_placeholder': 'Membership ensuring alignment with national standards for non-profit education.',
         'btn_view_cert': 'View Certificate (PDF)',
+        'cert_badge_verified': 'Verified',
 
         // Gallery Page Content
         'gallery_title': 'Campus & Event Gallery',
@@ -416,24 +416,12 @@ This Jamia is undoubtedly contributing significantly to the intellectual and spi
 
 'welcome_title': 'حفاظتِ قرآن۔ خدمتِ سنت۔ قیادتِ امت۔',
 
-'welcome_lead': `
-
-آئین جامعہ اسلامیہ رشید العلوم محض ایک ادارہ نہیں ہے — یہ ایک ایسا باضابطہ ماحول ہے جہاں ایمان کو مضبوط، کردار کو نکھارا، اور ذمہ داری کا احساس پیدا کیا جاتا ہے۔
-
-ہر دن کا آغاز ذکر سے ہوتا ہے۔
-ہر سبق کا تعلق وحی سے ہے۔
-ہر طالب علم کو خلوص اور عاجزی کے ساتھ خدمت کرنے کی تربیت دی جاتی ہے۔
-
-منظم حفظ کے حلقوں سے لے کر اعلیٰ حدیث کے مباحثوں تک، اجتماعی نظم و ضبط سے لے کر فکری تربیت تک — طلباء کی تشکیل ایک ایسے نظام کے ذریعے کی جاتی ہے جو علم، روحانیت، اور قیادت میں توازن رکھتا ہے۔
-
-یہاں، علم مقدس ہے۔
-نظم و ضبط وقار پیدا کرتا ہے۔
-کردار شناخت کا تعین کرتا ہے۔
-
-ہم صرف ذہنوں کو تعلیم نہیں دیتے —
-ہم ایمان کے محافظ اور امت کے مستقبل کے رہنما تیار کرتے ہیں۔
-`,
-    
+'intro_p1': 'آئین جامعہ اسلامیہ رشید العلوم وہ مقام ہے جہاں <strong>ایمان نظم و ضبط سے مضبوط</strong> ہوتا ہے اور <strong>علم عمل سے جڑتا ہے</strong>۔',
+'intro_point_1': 'قرآن، سنت اور اللہ کے ذکر سے تقویت',
+'intro_point_2': 'عاجزی، نظم و ضبط، اور احترام کے ساتھ کردار کی تعمیر',
+'intro_point_3': 'طلباء کو امت اور معاشرے کی خدمت کی تربیت',
+'intro_point_4': 'حفظ کو گہری فہم کے ساتھ جوڑنا',
+'intro_highlight': 'ہم دلوں کی تربیت، کردار کی تعمیر، اور امت کے مستقبل کے رہنما تیار کرتے ہیں۔',
 
 'quran_title': 'قرآن و سنت کی پاسبانی',
 
@@ -588,6 +576,7 @@ This Jamia is undoubtedly contributing significantly to the intellectual and spi
         'cert_3_title': 'نیشنل ایجوکیشنل ٹرسٹ کی رکنیت',
         'cert_3_desc_placeholder': 'غیر منافع بخش تعلیم کے لیے قومی معیارات کے ساتھ ہم آہنگی کو یقینی بنانے والی رکنیت۔',
         'btn_view_cert': 'سرٹیفکیٹ دیکھیں (PDF)',
+        'cert_badge_verified': 'تصدیق شدہ',
 
         // Gallery Page Content
         'gallery_title': 'کیمپس اور تقریبات کی گیلری',
@@ -808,24 +797,12 @@ This Jamia is undoubtedly contributing significantly to the intellectual and spi
 
 'welcome_title': 'હિફાઝતે-કુરાન. ખિદમતે-સુન્નત. કિયાદતે-ઉમ્મત.',
 
-'welcome_lead': `
-
-આઈન જામિયા ઇસ્લામિયા રશીદુલ ઉલૂમ માત્ર એક સંસ્થા નથી — તે એક શિસ્તબદ્ધ વાતાવરણ છે જ્યાં ઈમાનને મજબૂત કરવામાં આવે છે, ચારિત્ર્યનું ઘડતર થાય છે અને જવાબદારીની ભાવના કેળવવામાં આવે છે.
-
-દરેક દિવસની શરૂઆત અલ્લાહના ઝિક્રથી થાય છે.
-દરેક પાઠ વહી (પ્રકાશનો) સાથે જોડાયેલો છે.
-દરેક વિદ્યાર્થીને ઇખલાસ (નિષ્ઠા) અને નમ્રતા સાથે સેવા કરવાની તાલીમ આપવામાં આવે છે.
-
-સંગઠિત હિફ્ઝના વર્ગોથી લઈને ઉચ્ચ હદીસની ચર્ચાઓ સુધી, સામૂહિક શિસ્તથી લઈને બૌદ્ધિક તાલીમ સુધી — વિદ્યાર્થીઓનું ઘડતર એવા સિસ્ટમ દ્વારા થાય છે જે જ્ઞાન, આધ્યાત્મિકતા અને નેતૃત્વ વચ્ચે સંતુલન જાળવે છે.
-
-અહીં, જ્ઞાન પવિત્ર છે.
-શિસ્ત ગૌરવ વધારે છે.
-ચારિત્ર્ય ઓળખ નક્કી કરે છે.
-
-અમે માત્ર મગજને શિક્ષિત કરતા નથી —
-અમે દીનના રક્ષકો અને ઉમ્મતના ભાવિ નેતાઓ તૈયાર કરીએ છીએ.
-`,
-    
+'intro_p1': 'આઈન જામિયા ઇસ્લામિયા રશીદુલ ઉલૂમ એવી જગ્યા છે જ્યાં <strong>ઈમાન અને શિસ્ત</strong> મળે છે અને <strong>જ્ઞાન અને કર્મ</strong> એક થાય છે.',
+'intro_point_1': 'કુરાન, સુન્નત અને અલ્લાહના ઝિક્રથી મજબૂત બને છે',
+'intro_point_2': 'નમ્રતા, શિસ્ત અને સન્માન સાથે ચારિત્ર્યનું ઘડતર',
+'intro_point_3': 'ઉમ્મત અને સમાજની સેવા માટે વિદ્યાર્થીઓની તાલીમ',
+'intro_point_4': 'હિફ્ઝને ઊંડી સમજ સાથે જોડવું',
+'intro_highlight': 'અમે હૃદયો પોષીએ છીએ, ચારિત્ર્ય ઘડીએ છીએ, અને ઉમ્મતના ભાવિ નેતાઓ તૈયાર કરીએ છીએ.',
 
 'quran_title': 'કુરાન અને સુન્નતની પાસબાની (રક્ષણ)',
 
@@ -980,6 +957,7 @@ This Jamia is undoubtedly contributing significantly to the intellectual and spi
         'cert_3_title': 'નેશનલ એજ્યુકેશનલ ટ્રસ્ટની સભ્યપદ',
         'cert_3_desc_placeholder': 'બિન-નફાકારક શિક્ષણ માટે રાષ્ટ્રીય ધોરણો સાથે સુસંગતતા સુનિશ્ચિત કરતું સભ્યપદ.',
         'btn_view_cert': 'પ્રમાણપત્ર જુઓ (PDF)',
+        'cert_badge_verified': 'પ્રમાણિત',
 
         // Gallery Page Content
         'gallery_title': 'કૅમ્પસ અને ઇવેન્ટ ગૅલેરી',
@@ -1199,24 +1177,12 @@ This Jamia is undoubtedly contributing significantly to the intellectual and spi
 
 'welcome_title': 'حفظ القرآن. خدمة السنة. قيادة الأمة.',
 
-'welcome_lead': `
-
-آئين جامعة إسلامية رشيد العلوم ليست مجرد مؤسسة — بل هي بيئة منضبطة يتقوى فيها الإيمان، ويُهذب فيها السلوك، وتُغرس فيها المسؤولية.
-
-كل يوم يبدأ بالذكر.
-وكل درس يرتبط بالوحي.
-وكل طالب يُدرب على الخدمة بإخلاص وتواضع.
-
-من حلقات الحفظ المنظمة إلى مناقشات الحديث المتقدمة، ومن الانضباط الجماعي إلى التدريب الفكري — يتم إعداد الطلاب من خلال نظام يوازن بين العلم والروحانية والقيادة.
-
-هنا، العلم مقدس.
-والانضباط يبني الكرامة.
-والأخلاق تحدد الهوية.
-
-نحن لا نكتفي بتعليم العقول فحسب —
-بل نعد حراس العقيدة وقادة الأمة في المستقبل.
-`,
-    
+'intro_p1': 'آئين جامعة إسلامية رشيد العلوم مكان حيث <strong>يلتقي الإيمان بالانضباط</strong> و<strong>يلتقي العلم بالعمل</strong>.',
+'intro_point_1': 'التقوية بالقرآن والسنة وذكر الله',
+'intro_point_2': 'بناء الخلق بالتواضع والانضباط والاحترام',
+'intro_point_3': 'تدريب الطلاب على خدمة الأمة والمجتمع',
+'intro_point_4': 'الجمع بين الحفظ والفهم العميق',
+'intro_highlight': 'نُربّي القلوب، ونبني الشخصية، ونُعدّ قادة المستقبل للأمة.',
 
 'quran_title': 'حراسة القرآن والسنة',
 
@@ -1371,6 +1337,7 @@ This Jamia is undoubtedly contributing significantly to the intellectual and spi
         'cert_3_title': 'عضوية الصندوق التعليمي الوطني',
         'cert_3_desc_placeholder': 'عضوية تضمن التوافق مع المعايير الوطنية للتعليم غير الربحي.',
         'btn_view_cert': 'عرض الشهادة (PDF)',
+        'cert_badge_verified': 'موثّق',
 
         // Gallery Page Content
         'gallery_title': 'معرض الحرم الجامعي والفعاليات',
@@ -1589,24 +1556,12 @@ This Jamia is undoubtedly contributing significantly to the intellectual and spi
 
 'welcome_title': 'हिफ़ाज़त-ए-क़ुरान. ख़िदमत-ए-सुन्नत. क़ियादत-ए-उम्मत.',
 
-'welcome_lead': `
-
-ऐन जामिया इस्लामिया रशीदुल उलूम महज़ एक संस्था नहीं है — यह एक ऐसा बाज़ाब्ता (अनुशासित) माहौल है जहाँ ईमान को मज़बूत किया जाता है, किरदार को निखारा जाता है, और ज़िम्मेदारी का एहसास पैदा किया जाता है।
-
-हर दिन की शुरुआत अल्लाह के ज़िक्र से होती है।
-हर सबक़ का ताल्लुक़ वही (प्रकाशना) से है।
-हर छात्र को इख़्लास और आजिज़ी के साथ ख़िदमत करने की तरबियत दी जाती है।
-
-मुनज़्ज़म हिफ़्ज़ के हलक़ों से लेकर आला हदीस के मुबाहिसों तक, इज्तिमाई नज़्म-ओ-ज़ब्त से लेकर फ़िक्री तरबियत तक — छात्रों की तश्कील एक ऐसे निज़ाम के ज़रिए की जाती है जो इल्म, रूहानियत और क़ियादत में तवाज़ुन रखता है।
-
-यहाँ, इल्म मुक़द्दस है।
-नज़्म-ओ-ज़ब्त वक़ार पैदा करता है।
-किरदार पहचान तय करता है।
-
-हम सिर्फ़ ज़ेहनों को तालीम नहीं देते —
-हम ईमान के मुहाफ़िज़ और उम्मत के मुस्तक़बिल के रहनुमा तैयार करते हैं।
-`,
-    
+'intro_p1': 'ऐन जामिया इस्लामिया रशीदुल उलूम वह जगह है जहाँ <strong>ईमान अनुशासन से मिलता है</strong> और <strong>इल्म अमल से जुड़ता है</strong>।',
+'intro_point_1': 'क़ुरान, सुन्नत और अल्लाह के ज़िक्र से मज़बूती',
+'intro_point_2': 'आज़ीज़ी, अनुशासन और सम्मान के साथ चरित्र का निर्माण',
+'intro_point_3': 'उम्मत और समाज की ख़िदमत की तरबियत',
+'intro_point_4': 'हिफ़्ज़ को गहरी समझ के साथ जोड़ना',
+'intro_highlight': 'हम दिलों की तरबियत, चरित्र की तमीर, और उम्मत के मुस्तक़बिल के रहनुमा तैयार करते हैं।',
 
 'quran_title': 'क़ुरान और सुन्नत की पासबानी',
 
@@ -1761,6 +1716,7 @@ This Jamia is undoubtedly contributing significantly to the intellectual and spi
         'cert_3_title': 'नेशनल एजुकेशनल ट्रस्ट की रुकनियत',
         'cert_3_desc_placeholder': 'ग़ैर-मुनाफ़ा बख़्श तालीम के लिए क़ौमी मेयार के साथ हम-आहंगी को यक़ीनी बनाने वाली मेंबरशिप।',
         'btn_view_cert': 'सर्टिफ़िकेट देखें (PDF)',
+        'cert_badge_verified': 'सत्यापित',
 
         // Gallery Page Content
         'gallery_title': 'कैंपस और तक़रीबात की गैलरी',
@@ -1967,7 +1923,7 @@ function getLangText(key) {
  * Updates the text content of the Navbar and the Floating Donate button, and footer.
  */
 function updateNavbar() {
-    const isRTL = (currentLang === 'ur' || currentLang === 'ar');
+    const isRTL = isRTLLanguage();
     const html = document.documentElement;
     const body = document.body;
 
@@ -1988,14 +1944,90 @@ function updateNavbar() {
 }
 
 function updateLanguageSelector() {
-    const sel = document.getElementById('language-switcher');
-    if (!sel) return;
     const codes = ['en', 'ur', 'gu', 'ar', 'hi'];
-    sel.innerHTML = codes.map(code => {
+    const html = codes.map(code => {
         const label = getLangText('lang_option_' + code);
         const selected = code === currentLang ? ' selected' : '';
         return `<option value="${code}"${selected}>${label}</option>`;
     }).join('');
+    document.querySelectorAll('#language-switcher, #language-switcher-mobile').forEach(sel => {
+        sel.innerHTML = html;
+        sel.value = currentLang;
+    });
+
+    const list = document.getElementById('menuLangDropdown');
+    const currentSpan = document.getElementById('menuLangCurrent');
+    if (list && currentSpan) {
+        list.innerHTML = codes
+            .map((code) => {
+                const label = getLangText('lang_option_' + code);
+                const isSel = code === currentLang;
+                return `<li role="option" data-value="${code}" class="menu-lang-item${isSel ? ' is-active' : ''}" aria-selected="${isSel}">${label}</li>`;
+            })
+            .join('');
+        currentSpan.textContent = getLangText('lang_option_' + currentLang);
+    }
+}
+
+function closeMobileLangDropdown() {
+    const wrap = document.querySelector('.menu-footer .language-wrapper');
+    const list = document.getElementById('menuLangDropdown');
+    const toggle = document.getElementById('menuLangToggle');
+    if (wrap) wrap.classList.remove('is-open');
+    if (list) list.setAttribute('aria-hidden', 'true');
+    if (toggle) toggle.setAttribute('aria-expanded', 'false');
+}
+
+/**
+ * Custom language picker in mobile drawer (avoids native select clipping / overflow issues).
+ */
+function initMobileLangDropdown() {
+    const toggle = document.getElementById('menuLangToggle');
+    const list = document.getElementById('menuLangDropdown');
+    const wrap = document.querySelector('.menu-footer .language-wrapper');
+    const mobileSel = document.getElementById('language-switcher-mobile');
+    if (!toggle || !list || !wrap || !mobileSel) return;
+
+    function openDropdown() {
+        wrap.classList.add('is-open');
+        list.setAttribute('aria-hidden', 'false');
+        toggle.setAttribute('aria-expanded', 'true');
+    }
+
+    function closeDropdown() {
+        closeMobileLangDropdown();
+    }
+
+    toggle.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        if (wrap.classList.contains('is-open')) closeDropdown();
+        else openDropdown();
+    });
+
+    list.addEventListener('click', (e) => {
+        const li = e.target.closest('.menu-lang-item[data-value]');
+        if (!li) return;
+        const v = li.getAttribute('data-value');
+        if (!v || v === mobileSel.value) {
+            closeDropdown();
+            return;
+        }
+        mobileSel.value = v;
+        mobileSel.dispatchEvent(new Event('change', { bubbles: true }));
+        closeDropdown();
+    });
+
+    document.addEventListener(
+        'click',
+        (e) => {
+            if (!wrap.classList.contains('is-open')) return;
+            const t = e.target;
+            if (t instanceof Node && wrap.contains(t)) return;
+            closeDropdown();
+        },
+        true
+    );
 }
 
 
@@ -2027,7 +2059,7 @@ heroSection.style.backgroundImage = `linear-gradient(rgba(0, 100, 0, 0.75), rgba
 // --- Content Rendering Functions (Simulated Pages) ---
 
 const renderHome = () => {
-    const isRTL = (currentLang === 'ur' || currentLang === 'ar');
+    const isRTL = isRTLLanguage();
     const alignClass = isRTL ? 'text-end' : 'text-start';
     const rtlDirection = isRTL ? 'dir="rtl"' : '';
     
@@ -2099,40 +2131,54 @@ const renderHome = () => {
             </div>
         </div>
 
-        <!-- Overview Section -->
-        <div class="row page-section scroll-reveal">
-            <div class="col-12 text-center">
-                <h2 class="section-title">${getLangText('welcome_title')}</h2>
-                <p class="lead text-secondary ${alignClass}" ${rtlDirection}>
-                    ${getLangText('welcome_lead')}
-                </p>
-            </div>
-        </div>
-
-        <!-- Three-Column Featurette -->
-        <div class="row g-4 my-5 feature-cards-row">
-            <div class="col-md-4">
-                <div class="feature-card text-center h-100">
-                    <div class="feature-icon mx-auto"><i class="fas fa-quran fa-2x text-green-700"></i></div>
-                    <h3 class="h5 fw-bold text-green-700 mb-3">${getLangText('quran_title')}</h3>
-                    <p class="text-muted small mb-0 ${alignClass}" ${rtlDirection}>${getLangText('quran_desc')}</p>
+        <!-- Intro + premium feature cards -->
+        <section class="home-intro-section section-bg mb-4 mb-md-5">
+            <div class="container">
+                <div class="row page-section scroll-reveal mb-0 pb-2">
+                    <div class="col-12 text-center">
+                        <h2 class="section-title">${getLangText('welcome_title')}</h2>
+                        <div class="intro-content" ${rtlDirection}>
+                            <p>${getLangText('intro_p1')}</p>
+                            <ul class="intro-points">
+                                <li>${getLangText('intro_point_1')}</li>
+                                <li>${getLangText('intro_point_2')}</li>
+                                <li>${getLangText('intro_point_3')}</li>
+                                <li>${getLangText('intro_point_4')}</li>
+                            </ul>
+                            <p class="highlight-line">${getLangText('intro_highlight')}</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="home-sadaqah-wrapper">
+                    <button type="button" class="home-sadaqah-btn" onclick="scrollToDonation()">
+                        <span aria-hidden="true">❤️</span> <span data-key="charity_btn_sadaqah">${getLangText('charity_btn_sadaqah')}</span>
+                    </button>
+                </div>
+                <div class="row g-4 feature-cards-row home-intro-cards pb-1">
+                    <div class="col-md-4">
+                        <div class="feature-card text-center h-100">
+                            <div class="feature-icon icon" aria-hidden="true"><i class="fas fa-quran"></i></div>
+                            <h3 class="home-feature-card-title">${getLangText('quran_title')}</h3>
+                            <p class="home-feature-card-text text-muted small mb-0 ${alignClass}" ${rtlDirection}>${getLangText('quran_desc')}</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="feature-card text-center h-100">
+                            <div class="feature-icon icon" aria-hidden="true"><i class="fas fa-book-open"></i></div>
+                            <h3 class="home-feature-card-title">${getLangText('academic_title')}</h3>
+                            <p class="home-feature-card-text text-muted small mb-0 ${alignClass}" ${rtlDirection}>${getLangText('academic_desc')}</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="feature-card text-center h-100">
+                            <div class="feature-icon icon" aria-hidden="true"><i class="fas fa-handshake"></i></div>
+                            <h3 class="home-feature-card-title">${getLangText('community_title')}</h3>
+                            <p class="home-feature-card-text text-muted small mb-0 ${alignClass}" ${rtlDirection}>${getLangText('community_desc')}</p>
+                        </div>
+                    </div>
                 </div>
             </div>
-            <div class="col-md-4">
-                <div class="feature-card text-center h-100">
-                    <div class="feature-icon mx-auto"><i class="fas fa-book-open fa-2x text-gold"></i></div>
-                    <h3 class="h5 fw-bold text-green-700 mb-3">${getLangText('academic_title')}</h3>
-                    <p class="text-muted small mb-0 ${alignClass}" ${rtlDirection}>${getLangText('academic_desc')}</p>
-                </div>
-            </div>
-            <div class="col-md-4">
-                <div class="feature-card text-center h-100">
-                    <div class="feature-icon mx-auto"><i class="fas fa-handshake fa-2x text-green-700"></i></div>
-                    <h3 class="h5 fw-bold text-green-700 mb-3">${getLangText('community_title')}</h3>
-                    <p class="text-muted small mb-0 ${alignClass}" ${rtlDirection}>${getLangText('community_desc')}</p>
-                </div>
-            </div>
-        </div>
+        </section>
 
         <!-- Events Section -->
         <div class="card mb-4 events-card border-0 shadow-sm overflow-hidden">
@@ -2179,12 +2225,10 @@ const renderHome = () => {
         // Initialize typing animation
         initTypingAnimation();
 
-        // Parallax tilt on feature cards
-        initFeatureCardTilt();
-
         // Hero parallax on scroll
         initHeroParallax();
     }, 0);
+    setTimeout(() => updateHomeSadaqahGlow(), 0);
 }
 
 function initHeroParallax() {
@@ -2217,28 +2261,6 @@ function initHeroParallax() {
     const carousel = hero.querySelector('#homeCarousel');
     if (carousel) carousel.addEventListener('slid.bs.carousel', updateParallax);
     updateParallax();
-}
-
-function initFeatureCardTilt() {
-    const cards = document.querySelectorAll('.feature-card');
-    cards.forEach(card => {
-        card.addEventListener('mouseenter', () => {
-            card.style.transition = 'transform 0.1s ease-out';
-        });
-        card.addEventListener('mousemove', (e) => {
-            if (window.matchMedia('(max-width: 767px)').matches) return;
-            const rect = card.getBoundingClientRect();
-            const x = (e.clientX - rect.left) / rect.width;
-            const y = (e.clientY - rect.top) / rect.height;
-            const tiltX = (y - 0.5) * 6;
-            const tiltY = (x - 0.5) * -6;
-            card.style.transform = `perspective(800px) rotateX(${tiltX}deg) rotateY(${tiltY}deg) translateY(-12px) scale(1.02)`;
-        });
-        card.addEventListener('mouseleave', () => {
-            card.style.transition = 'transform 0.3s ease';
-            card.style.transform = '';
-        });
-    });
 }
 
 // Typing animation function
@@ -2286,7 +2308,7 @@ function initTypingAnimation() {
 }
 
 const renderAbout = () => {
-    const isRTL = (currentLang === 'ur' || currentLang === 'ar');
+    const isRTL = isRTLLanguage();
     const alignClass = isRTL ? 'text-end' : 'text-start';
     const rtlDirection = isRTL ? 'dir="rtl"' : '';
 
@@ -2303,27 +2325,29 @@ const renderAbout = () => {
                         <p class="about-paragraph">${getLangText('history_desc_1')}</p>
                         <p class="about-paragraph">${getLangText('history_desc_2')}</p>
 
+                        <div class="about-section">
                         <div class="about-feature-blocks">
-                            <div class="about-feature-block">
-                                <div class="about-feature-icon"><i class="fas fa-bullseye"></i></div>
-                                <h4 class="about-feature-title">${getLangText('about_mission')}</h4>
+                            <div class="about-feature-block about-card">
+                                <div class="about-feature-icon icon"><i class="fas fa-bullseye" aria-hidden="true"></i></div>
+                                <h3 class="about-feature-title">${getLangText('about_mission')}</h3>
                                 <p class="about-feature-desc">${getLangText('about_mission_desc')}</p>
                             </div>
-                            <div class="about-feature-block">
-                                <div class="about-feature-icon"><i class="fas fa-eye"></i></div>
-                                <h4 class="about-feature-title">${getLangText('about_vision')}</h4>
+                            <div class="about-feature-block about-card">
+                                <div class="about-feature-icon icon"><i class="fas fa-eye" aria-hidden="true"></i></div>
+                                <h3 class="about-feature-title">${getLangText('about_vision')}</h3>
                                 <p class="about-feature-desc">${getLangText('about_vision_desc')}</p>
                             </div>
-                            <div class="about-feature-block">
-                                <div class="about-feature-icon"><i class="fas fa-gem"></i></div>
-                                <h4 class="about-feature-title">${getLangText('about_values')}</h4>
+                            <div class="about-feature-block about-card">
+                                <div class="about-feature-icon icon"><i class="fas fa-gem" aria-hidden="true"></i></div>
+                                <h3 class="about-feature-title">${getLangText('about_values')}</h3>
                                 <ul class="about-values-list list-unstyled mb-0">
-                                    <li><i class="fas fa-heart text-gold me-2"></i>${getLangText('values_taqwa')}</li>
-                                    <li><i class="fas fa-lightbulb text-gold me-2"></i>${getLangText('values_ikhlas')}</li>
-                                    <li><i class="fas fa-hands-helping text-gold me-2"></i>${getLangText('values_service')}</li>
-                                    <li><i class="fas fa-award text-gold me-2"></i>${getLangText('values_excellence')}</li>
+                                    <li>${getLangText('values_taqwa')}</li>
+                                    <li>${getLangText('values_ikhlas')}</li>
+                                    <li>${getLangText('values_service')}</li>
+                                    <li>${getLangText('values_excellence')}</li>
                                 </ul>
                             </div>
+                        </div>
                         </div>
                     </div>
                 </div>
@@ -2360,7 +2384,7 @@ const renderAbout = () => {
 }
 
 const renderCertificate = () => {
-    const isRTL = (currentLang === 'ur' || currentLang === 'ar');
+    const isRTL = isRTLLanguage();
     const alignClass = isRTL ? 'text-end' : 'text-start';
     const rtlDirection = isRTL ? 'dir="rtl"' : '';
 
@@ -2373,9 +2397,12 @@ const renderCertificate = () => {
                 <!-- Certificate 1 -->
                 <div class="col">
                     <div class="card certificate-card h-100">
-                        <img src="https://placehold.co/600x400/006400/ffffff?text=Affiliation+Certificate+1" class="card-img-top" alt="Affiliation Certificate 1">
+                        <span class="cert-badge" data-key="cert_badge_verified">${getLangText('cert_badge_verified')}</span>
+                        <div class="certificate-image">
+                            <img src="https://placehold.co/600x400/006400/ffffff?text=Affiliation+Certificate+1" alt="${getLangText('cert_1_title')}">
+                        </div>
                         <div class="card-body text-center">
-                            <h5 class="card-title certificate-card-title">${getLangText('cert_1_title')}</h5>
+                            <h3 class="certificate-card-title">${getLangText('cert_1_title')}</h3>
                             <p class="card-text ${alignClass} certificate-card-text">${getLangText('cert_1_desc_placeholder')}</p>
                             <a href="#" target="_blank" class="btn certificate-btn">${getLangText('btn_view_cert')}</a>
                         </div>
@@ -2384,9 +2411,12 @@ const renderCertificate = () => {
                 <!-- Certificate 2 -->
                 <div class="col">
                     <div class="card certificate-card h-100">
-                        <img src="https://placehold.co/600x400/d4af37/006400?text=Affiliation+Certificate+2" class="card-img-top" alt="Affiliation Certificate 2">
+                        <span class="cert-badge" data-key="cert_badge_verified">${getLangText('cert_badge_verified')}</span>
+                        <div class="certificate-image">
+                            <img src="https://placehold.co/600x400/d4af37/006400?text=Affiliation+Certificate+2" alt="${getLangText('cert_2_title')}">
+                        </div>
                         <div class="card-body text-center">
-                            <h5 class="card-title certificate-card-title">${getLangText('cert_2_title')}</h5>
+                            <h3 class="certificate-card-title">${getLangText('cert_2_title')}</h3>
                             <p class="card-text ${alignClass} certificate-card-text">${getLangText('cert_2_desc_placeholder')}</p>
                             <a href="#" target="_blank" class="btn certificate-btn">${getLangText('btn_view_cert')}</a>
                         </div>
@@ -2395,9 +2425,12 @@ const renderCertificate = () => {
                 <!-- Certificate 3 -->
                 <div class="col">
                     <div class="card certificate-card h-100">
-                        <img src="https://placehold.co/600x400/006400/ffffff?text=Affiliation+Certificate+3" class="card-img-top" alt="Affiliation Certificate 3">
+                        <span class="cert-badge" data-key="cert_badge_verified">${getLangText('cert_badge_verified')}</span>
+                        <div class="certificate-image">
+                            <img src="https://placehold.co/600x400/006400/ffffff?text=Affiliation+Certificate+3" alt="${getLangText('cert_3_title')}">
+                        </div>
                         <div class="card-body text-center">
-                            <h5 class="card-title certificate-card-title">${getLangText('cert_3_title')}</h5>
+                            <h3 class="certificate-card-title">${getLangText('cert_3_title')}</h3>
                             <p class="card-text ${alignClass} certificate-card-text">${getLangText('cert_3_desc_placeholder')}</p>
                             <a href="#" target="_blank" class="btn certificate-btn">${getLangText('btn_view_cert')}</a>
                         </div>
@@ -2409,7 +2442,7 @@ const renderCertificate = () => {
 }
 
 const renderGallery = () => {
-    const isRTL = (currentLang === 'ur' || currentLang === 'ar');
+    const isRTL = isRTLLanguage();
     const alignClass = isRTL ? 'text-end' : 'text-start';
     const rtlDirection = isRTL ? 'dir="rtl"' : '';
 
@@ -2494,7 +2527,7 @@ const renderGallery = () => {
 }
 
 const renderSuccess = () => {
-    const isRTL = (currentLang === 'ur' || currentLang === 'ar');
+    const isRTL = isRTLLanguage();
     const alignClass = isRTL ? 'text-end' : 'text-start';
     const rtlDirection = isRTL ? 'dir="rtl"' : '';
 
@@ -2503,17 +2536,59 @@ const renderSuccess = () => {
             <h2 class="section-title text-center">${getLangText('success_title')}</h2>
             <p class="lead text-center text-secondary">${getLangText('success_lead')}</p>
 
-            <h3 class="h5 fw-bold text-green-700 mt-5 ${alignClass}">${getLangText('recent_achievements')}</h3>
-            <div class="table-responsive rounded-3 overflow-hidden shadow-sm">
-                <table class="table table-bordered table-hover text-center mb-0">
-                    <thead class="bg-green-700 text-white">
-                        <tr><th>${getLangText('success_th_name')}</th><th>${getLangText('success_th_course')}</th><th>${getLangText('success_th_achievement')}</th><th>${getLangText('success_th_year')}</th></tr>
-                    </thead>
-                    <tbody>
-                        ${[1,2,3,4,5,6].map(i => `<tr><td>${getLangText('success_row_'+i+'_name')}</td><td>${getLangText('success_row_'+i+'_course')}</td><td>${getLangText('success_row_'+i+'_achievement')}</td><td>${getLangText('success_row_'+i+'_year')}</td></tr>`).join('')}
-                    </tbody>
-                </table>
-            </div>
+            <section class="achievement-section mt-5" aria-labelledby="achievement-heading">
+                <h3 id="achievement-heading" class="achievement-section-title text-center">${getLangText('recent_achievements')}</h3>
+                <div class="achievement-table-wrap d-none d-md-block">
+                    <table class="achievement-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">${getLangText('success_th_name')}</th>
+                                <th scope="col">${getLangText('success_th_course')}</th>
+                                <th scope="col">${getLangText('success_th_achievement')}</th>
+                                <th scope="col">${getLangText('success_th_year')}</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${[1, 2, 3, 4, 5, 6]
+                                .map(
+                                    (i) =>
+                                        `<tr>
+                                <td>${getLangText('success_row_' + i + '_name')}</td>
+                                <td>${getLangText('success_row_' + i + '_course')}</td>
+                                <td>${getLangText('success_row_' + i + '_achievement')}</td>
+                                <td><span class="year-badge">${getLangText('success_row_' + i + '_year')}</span></td>
+                            </tr>`
+                                )
+                                .join('')}
+                        </tbody>
+                    </table>
+                </div>
+                <div class="achievement-cards-mobile d-md-none" role="list">
+                    ${[1, 2, 3, 4, 5, 6]
+                        .map(
+                            (i) =>
+                                `<article class="achievement-card-item" role="listitem">
+                        <div class="achievement-card-item__row">
+                            <span class="achievement-label">${getLangText('success_th_name')}</span>
+                            <span class="achievement-value">${getLangText('success_row_' + i + '_name')}</span>
+                        </div>
+                        <div class="achievement-card-item__row">
+                            <span class="achievement-label">${getLangText('success_th_course')}</span>
+                            <span class="achievement-value">${getLangText('success_row_' + i + '_course')}</span>
+                        </div>
+                        <div class="achievement-card-item__row achievement-card-item__row--highlight">
+                            <span class="achievement-label">${getLangText('success_th_achievement')}</span>
+                            <span class="achievement-value">${getLangText('success_row_' + i + '_achievement')}</span>
+                        </div>
+                        <div class="achievement-card-item__row">
+                            <span class="achievement-label">${getLangText('success_th_year')}</span>
+                            <span class="year-badge">${getLangText('success_row_' + i + '_year')}</span>
+                        </div>
+                    </article>`
+                        )
+                        .join('')}
+                </div>
+            </section>
 
             <h3 class="h5 fw-bold text-green-700 mt-5 ${alignClass}">${getLangText('notable_alumni')}</h3>
             <div class="row g-4">
@@ -2553,12 +2628,12 @@ const renderSuccess = () => {
 }
 
 const renderCharity = () => {
-    const isRTL = (currentLang === 'ur' || currentLang === 'ar');
+    const isRTL = isRTLLanguage();
     const alignClass = isRTL ? 'text-end' : 'text-start';
     const rtlDirection = isRTL ? 'dir="rtl"' : '';
 
     contentContainer.innerHTML = `
-        <div class="page-section scroll-reveal charity-page" ${rtlDirection} id="charity-section">
+        <div class="page-section scroll-reveal charity-page charity-section" ${rtlDirection} id="charity-section">
             <span class="charity-sparkle" aria-hidden="true"></span>
             <span class="charity-sparkle" aria-hidden="true"></span>
             <span class="charity-sparkle" aria-hidden="true"></span>
@@ -2568,7 +2643,7 @@ const renderCharity = () => {
             <h2 class="section-title text-center charity-section-title">${getLangText('charity_title')}</h2>
             <p class="lead text-center text-secondary charity-section-lead">${getLangText('charity_lead')}</p>
 
-            <div class="charity-hadith-card">
+            <div class="charity-hadith-card charity-quote">
                 <div class="charity-hadith-quote-icon" aria-hidden="true"><i class="fas fa-quote-right"></i></div>
                 <div class="charity-hadith-body">
                     <p class="charity-hadith-text mb-3">${getLangText('charity_hadith_text')}</p>
@@ -2582,7 +2657,7 @@ const renderCharity = () => {
 
             <div class="row charity-two-cards g-4 my-5">
                 <div class="col-lg-6">
-                    <div class="charity-glass-card charity-card-help">
+                    <div class="charity-glass-card charity-card charity-card-help">
                         <h3 class="charity-glass-title">${getLangText('how_donation_helps')}</h3>
                         <p class="charity-glass-intro">${getLangText('p_rely_on_support')}</p>
                         <div class="charity-sub-cards">
@@ -2617,8 +2692,8 @@ const renderCharity = () => {
                         </div>
                     </div>
                 </div>
-                <div class="col-lg-6">
-                    <div class="charity-glass-card charity-card-methods">
+                <section id="donation-section" class="col-lg-6">
+                    <div class="charity-glass-card charity-card charity-card-methods">
                         <span class="charity-heart-float" aria-hidden="true"><i class="fas fa-heart"></i></span>
                         <h3 class="charity-glass-title">${getLangText('secure_methods')}</h3>
                         <p class="charity-blessing">${getLangText('may_allah_reward')}</p>
@@ -2644,18 +2719,15 @@ const renderCharity = () => {
                                 </div>
                             </div>
                         </div>
-                        <a href="#contact" class="btn charity-donate-btn">
-                            <i class="fas fa-heart me-2"></i><span>${getLangText('charity_btn_sadaqah')}</span>
-                        </a>
                     </div>
-                </div>
+                </section>
             </div>
         </div>
     `;
 }
 
 const renderGuests = () => {
-    const isRTL = (currentLang === 'ur' || currentLang === 'ar');
+    const isRTL = isRTLLanguage();
     const alignClass = isRTL ? 'text-end' : 'text-start';
     const rtlDirection = isRTL ? 'dir="rtl"' : '';
 
@@ -2692,7 +2764,7 @@ const renderGuests = () => {
 }
 
 const renderGuestOverview = (hash) => {
-    const isRTL = (currentLang === 'ur' || currentLang === 'ar');
+    const isRTL = isRTLLanguage();
     const alignClass = isRTL ? 'text-end' : 'text-start';
     const rtlDirection = isRTL ? 'dir="rtl"' : '';
 
@@ -2816,7 +2888,7 @@ function handleContactSubmit(e) {
 }
 
 const renderContact = () => {
-    const isRTL = (currentLang === 'ur' || currentLang === 'ar');
+    const isRTL = isRTLLanguage();
     const alignClass = isRTL ? 'text-end' : 'text-start';
     const rtlDirection = isRTL ? 'dir="rtl"' : '';
 
@@ -2911,6 +2983,186 @@ function openPrincipalTestimonial() {
 // --- Routing and Navigation Logic ---
 
 /**
+ * Sync Academics / Media accordion open state with current route (mobile drawer).
+ */
+function syncMobileAccordionFromHash() {
+    const menu = document.getElementById('mobileMenu');
+    if (!menu) return;
+    const hash = (window.location.hash || '#home').slice(1);
+    const acc = menu.querySelector('.menu-item[data-submenu="academics"]');
+    const med = menu.querySelector('.menu-item[data-submenu="media"]');
+    const openAcademics = hash === 'certificate' || hash === 'success';
+    const openMedia =
+        hash === 'gallery' ||
+        hash === 'guests' ||
+        hash === 'guest-overview' ||
+        hash.startsWith('guest-overview');
+    if (acc) {
+        acc.classList.toggle('is-open', openAcademics);
+        acc.classList.toggle('active', openAcademics);
+        acc.querySelector('.mobile-submenu')?.classList.toggle('open', openAcademics);
+        const b = acc.querySelector('.menu-accordion-trigger');
+        if (b) b.setAttribute('aria-expanded', openAcademics ? 'true' : 'false');
+    }
+    if (med) {
+        med.classList.toggle('is-open', openMedia);
+        med.classList.toggle('active', openMedia);
+        med.querySelector('.mobile-submenu')?.classList.toggle('open', openMedia);
+        const b = med.querySelector('.menu-accordion-trigger');
+        if (b) b.setAttribute('aria-expanded', openMedia ? 'true' : 'false');
+    }
+}
+
+/**
+ * Toggle mobile accordion section (Academics / Media). Exposed as window.toggleSubmenu for inline use.
+ */
+function toggleMobileAccordion(triggerEl) {
+    const li = triggerEl && triggerEl.closest ? triggerEl.closest('.menu-item.has-submenu') : null;
+    if (!li) return;
+    const menuEl = document.getElementById('mobileMenu');
+    const accItems = menuEl?.querySelectorAll('.menu-item.has-submenu');
+    const submenu = li.querySelector('.mobile-submenu');
+    const isCurrentlyOpen = li.classList.contains('is-open');
+    accItems?.forEach((other) => {
+        if (other !== li) {
+            other.classList.remove('is-open', 'active');
+            other.querySelector('.mobile-submenu')?.classList.remove('open');
+            const ob = other.querySelector('.menu-accordion-trigger');
+            if (ob) ob.setAttribute('aria-expanded', 'false');
+        }
+    });
+    if (isCurrentlyOpen) {
+        li.classList.remove('is-open', 'active');
+        submenu?.classList.remove('open');
+        li.querySelector('.menu-accordion-trigger')?.setAttribute('aria-expanded', 'false');
+    } else {
+        li.classList.add('is-open', 'active');
+        submenu?.classList.add('open');
+        li.querySelector('.menu-accordion-trigger')?.setAttribute('aria-expanded', 'true');
+    }
+}
+
+window.toggleSubmenu = function (el) {
+    toggleMobileAccordion(el);
+};
+
+/**
+ * Mobile side drawer (≤991px): opens from the right, overlay dimmer.
+ */
+function initMobileDrawer() {
+    const menu = document.getElementById('mobileMenu');
+    const overlay = document.getElementById('menuOverlay');
+    const toggler = document.getElementById('mobileDrawerToggler');
+    const closeBtn = document.getElementById('mobileMenuClose');
+    if (!menu || !overlay || !toggler) return;
+
+    let menuLeaveTimeout = null;
+    const MENU_LEAVE_DELAY_MS = 200;
+
+    function clearMenuLeaveTimeout() {
+        if (menuLeaveTimeout !== null) {
+            clearTimeout(menuLeaveTimeout);
+            menuLeaveTimeout = null;
+        }
+    }
+
+    function isMobileDrawerViewport() {
+        return window.matchMedia('(max-width: 991.98px)').matches;
+    }
+
+    function openMobileMenu() {
+        if (!isMobileDrawerViewport()) return;
+        clearMenuLeaveTimeout();
+        menu.classList.add('active');
+        overlay.classList.add('active');
+        menu.setAttribute('aria-hidden', 'false');
+        overlay.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('mobile-drawer-open');
+        toggler.setAttribute('aria-expanded', 'true');
+        syncMobileAccordionFromHash();
+        closeBtn?.focus({ preventScroll: true });
+    }
+
+    function closeMobileMenu() {
+        clearMenuLeaveTimeout();
+        closeMobileLangDropdown();
+        menu.classList.remove('active');
+        overlay.classList.remove('active');
+        menu.setAttribute('aria-hidden', 'true');
+        overlay.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('mobile-drawer-open');
+        toggler.setAttribute('aria-expanded', 'false');
+    }
+
+    toggler.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        if (!isMobileDrawerViewport()) return;
+        if (menu.classList.contains('active')) {
+            closeMobileMenu();
+        } else {
+            openMobileMenu();
+        }
+    });
+
+    overlay.addEventListener('click', closeMobileMenu);
+    closeBtn?.addEventListener('click', closeMobileMenu);
+
+    // Pointer leaves drawer: debounced close (hover devices only — avoids touch quirks)
+    if (window.matchMedia('(hover: hover)').matches) {
+        menu.addEventListener('mouseenter', clearMenuLeaveTimeout);
+        menu.addEventListener('mouseleave', () => {
+            if (!isMobileDrawerViewport() || !menu.classList.contains('active')) return;
+            clearMenuLeaveTimeout();
+            menuLeaveTimeout = window.setTimeout(() => {
+                menuLeaveTimeout = null;
+                if (menu.classList.contains('active')) closeMobileMenu();
+            }, MENU_LEAVE_DELAY_MS);
+        });
+    }
+
+    // Outside tap/click closes (toggler uses stopPropagation so open/close toggle is unaffected)
+    document.addEventListener('click', (e) => {
+        if (!menu.classList.contains('active') || !isMobileDrawerViewport()) return;
+        const t = e.target;
+        if (!(t instanceof Node)) return;
+        if (menu.contains(t)) return;
+        if (toggler.contains(t) || t.closest('#mobileDrawerToggler')) return;
+        closeMobileMenu();
+    });
+
+    menu.querySelectorAll('a.menu-link').forEach((link) => {
+        link.addEventListener('click', () => {
+            window.requestAnimationFrame(() => closeMobileMenu());
+        });
+    });
+
+    menu.querySelectorAll('.menu-accordion-trigger').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            toggleMobileAccordion(btn);
+        });
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape' || !menu.classList.contains('active')) return;
+        const langWrap = document.querySelector('.menu-footer .language-wrapper');
+        if (langWrap?.classList.contains('is-open')) {
+            closeMobileLangDropdown();
+            e.preventDefault();
+            return;
+        }
+        closeMobileMenu();
+        toggler.focus({ preventScroll: true });
+    });
+
+    window.addEventListener('resize', () => {
+        if (!isMobileDrawerViewport()) closeMobileMenu();
+    });
+}
+
+/**
  * Determines which page content to load based on the URL hash.
  */
 function router() {
@@ -2918,7 +3170,7 @@ function router() {
     
     updateNavbar();
 
-    document.querySelectorAll('.navbar-nav .nav-link, .navbar-nav .dropdown-item').forEach(link => {
+    document.querySelectorAll('.navbar-nav .nav-link, .navbar-nav .dropdown-item, .mobile-menu a.menu-link').forEach((link) => {
         const href = link.getAttribute('href') || '';
         const targetHash = href.startsWith('#') ? href.substring(1) : '';
         link.classList.remove('active', 'text-gold');
@@ -2926,6 +3178,8 @@ function router() {
             link.classList.add('active', 'text-gold');
         }
     });
+
+    syncMobileAccordionFromHash();
 
     switch (hash) {
         case 'about': renderAbout(); break;
@@ -2945,8 +3199,21 @@ function router() {
         case 'home':
         default: renderHome(); break;
     }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    const scrollToDonationAfterCharity = window._pendingScrollToDonation && hash === 'charity';
+    if (scrollToDonationAfterCharity) {
+        window._pendingScrollToDonation = false;
+    } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
     initScrollReveal();
+    if (scrollToDonationAfterCharity) {
+        requestAnimationFrame(() => {
+            setTimeout(() => {
+                document.getElementById('donation-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 100);
+        });
+    }
+    requestAnimationFrame(() => updateHomeSadaqahGlow());
 }
 
 function initScrollReveal() {
@@ -2964,19 +3231,44 @@ function initScrollReveal() {
 
 // --- Utility Functions ---
 
-// Scroll to top button visibility
+/** Home “Give Sadaqah” CTA: subtle glow only after user scrolls past hero (skipped when reduced motion). Works for any language. */
+function updateHomeSadaqahGlow() {
+    const buttons = document.querySelectorAll('.home-sadaqah-btn');
+    if (!buttons.length) return;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const y = window.scrollY ?? document.documentElement.scrollTop ?? 0;
+    const on = y > 150 && !reduceMotion;
+    buttons.forEach((btn) => {
+        btn.classList.toggle('glow', on);
+    });
+}
+
+// Scroll to top button visibility + home Sadaqah glow
 window.onscroll = function() {
     if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
         document.getElementById("scrollTopBtn").style.display = "block";
     } else {
         document.getElementById("scrollTopBtn").style.display = "none";
     }
+    updateHomeSadaqahGlow();
 };
 
 // Scroll to top function
 function scrollToTop() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
 }
+
+/** Smooth-scroll to donation block on Charity page; from Home, navigate to #charity then scroll (see router). */
+function scrollToDonation() {
+    const section = document.getElementById('donation-section');
+    if (section) {
+        section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+    }
+    window._pendingScrollToDonation = true;
+    window.location.hash = 'charity';
+}
+window.scrollToDonation = scrollToDonation;
 
 
 // --- Event Listeners and Initialization ---
@@ -3021,27 +3313,18 @@ window.addEventListener('load', () => {
     }
     initDropdownHover();
 
-    // Mobile menu: close when clicking outside or when a navigation link is clicked
-    const navbarCollapse = document.getElementById('navbarNav');
-    if (navbarCollapse && window.bootstrap) {
-        document.addEventListener('click', (e) => {
-            if (!window.matchMedia('(min-width: 992px)').matches && navbarCollapse.classList.contains('show')) {
-                const isInsideNavbar = e.target.closest('.navbar-modern');
-                const isNavLink = e.target.closest('.navbar-nav .dropdown-item, .navbar-nav .nav-link:not(.dropdown-toggle)');
-                if (!isInsideNavbar || isNavLink) {
-                    const collapseInstance = bootstrap.Collapse.getInstance(navbarCollapse);
-                    if (collapseInstance) collapseInstance.hide();
-                }
-            }
-        });
-    }
+    initMobileDrawer();
+    initMobileLangDropdown();
 
-    if (switcher) {
-        switcher.addEventListener('change', function() {
+    document.querySelectorAll('#language-switcher, #language-switcher-mobile').forEach(sel => {
+        sel.addEventListener('change', function() {
             currentLang = this.value;
+            document.querySelectorAll('#language-switcher, #language-switcher-mobile').forEach(s => {
+                s.value = currentLang;
+            });
             router();
         });
-    }
+    });
 
     // Gallery lightbox: open full-size image on click
     const lightbox = document.getElementById('galleryLightbox');
